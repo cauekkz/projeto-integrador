@@ -93,6 +93,7 @@ export class LoginForm {
             return;
           }
 
+          this.avisarSeOutroTipoDeConta();
           this.router.navigate([home]);
         },
         // o popup global ja mostra o erro (senha errada, 429...); e-mail nao confirmado abre a confirmacao
@@ -104,6 +105,22 @@ export class LoginForm {
           }
         },
       });
+  }
+
+  // um CPF tem uma conta so, com um tipo so: quem escolheu a aba errada (ex.: "Responsável" com CPF de
+  // motorista) entra no tipo da conta mesmo, mas avisamos pra nao parecer que o app ignorou a escolha
+  private avisarSeOutroTipoDeConta() {
+    if (this.tipoUsuario !== 'motorista' && this.tipoUsuario !== 'responsavel') return;
+    const contaDeMotorista = this.authService.getRolesFromToken().includes('ROLE_DRIVER');
+    if (contaDeMotorista === (this.tipoUsuario === 'motorista')) return;
+
+    const tipoDaConta = contaDeMotorista ? 'motorista' : 'responsável';
+    this.popUpService.show(
+      `Este CPF é de uma conta de ${tipoDaConta}, então você entrou como ${tipoDaConta}.`,
+      'info',
+      'Tipo de conta diferente',
+      6000,
+    );
   }
 
   enviarCodigoEmail() {
