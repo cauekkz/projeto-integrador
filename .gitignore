@@ -15,3 +15,6 @@ backend/src/test/resources/documents/*CNH.pdf
 # variaveis de ambiente de producao/servidor (o modelo e o .env.example)
 .env
 !.env.example
+
+# configuracao pessoal da IDE (IntelliJ): nao sobe pro repositorio
+.idea/
